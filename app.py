@@ -53,7 +53,7 @@ st.markdown("""
         margin-top: 0.2rem;
     }
 </style>
-""", unsafe_type=True)
+""", unsafe_allow_html=True)
 
 # Loading the main Superstore Sales dataset
 @st.cache_data
@@ -81,7 +81,7 @@ df = load_raw_data()
 dashboard_data = load_precomputed_data()
 
 # Rendering the sidebar navigation
-st.sidebar.markdown("<h2 style='text-align: center; color: #1f3a60;'>Navigation</h2>", unsafe_type=True)
+st.sidebar.markdown("<h2 style='text-align: center; color: #1f3a60;'>Navigation</h2>", unsafe_allow_html=True)
 page = st.sidebar.radio(
     "Select Dashboard Page",
     ["Sales Overview", "Forecast Explorer", "Anomaly Report", "Product Demand Segments"]
@@ -95,8 +95,8 @@ This Demand Intelligence System predicts future retail demand, automatically det
 
 # --- PAGE 1: SALES OVERVIEW ---
 if page == "Sales Overview":
-    st.markdown("<h1 class='main-header'>📊 Sales Overview Dashboard</h1>", unsafe_type=True)
-    st.markdown("<p class='sub-header'>Analyzing historical sales trends, geographic distribution, and performance by category.</p>", unsafe_type=True)
+    st.markdown("<h1 class='main-header'>📊 Sales Overview Dashboard</h1>", unsafe_allow_html=True)
+    st.markdown("<p class='sub-header'>Analyzing historical sales trends, geographic distribution, and performance by category.</p>", unsafe_allow_html=True)
     
     # Implementing interactive filters in the sidebar or columns
     st.markdown("### Interactive Filters")
@@ -123,28 +123,28 @@ if page == "Sales Overview":
             <div class='metric-title'>Total Sales Revenue</div>
             <div class='metric-value'>${total_sales_value:,.2f}</div>
         </div>
-        """, unsafe_type=True)
+        """, unsafe_allow_html=True)
     with col_kpi2:
         st.markdown(f"""
         <div class='metric-card' style='border-left-color: #2ca02c;'>
             <div class='metric-title'>Total Transactions</div>
             <div class='metric-value'>{total_orders:,}</div>
         </div>
-        """, unsafe_type=True)
+        """, unsafe_allow_html=True)
     with col_kpi3:
         st.markdown(f"""
         <div class='metric-card' style='border-left-color: #ff7f0e;'>
             <div class='metric-title'>Avg Transaction Value</div>
             <div class='metric-value'>${avg_order_val:.2f}</div>
         </div>
-        """, unsafe_type=True)
+        """, unsafe_allow_html=True)
     with col_kpi4:
         st.markdown(f"""
         <div class='metric-card' style='border-left-color: #d62728;'>
             <div class='metric-title'>Unique SKUs Active</div>
             <div class='metric-value'>{unique_products:,}</div>
         </div>
-        """, unsafe_type=True)
+        """, unsafe_allow_html=True)
         
     st.markdown("---")
     
@@ -162,7 +162,7 @@ if page == "Sales Overview":
             text_auto='.3s'
         )
         fig_annual.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)')
-        st.plotly_chart(fig_annual, use_container_width=True)
+        st.plotly_chart(fig_annual, width='stretch')
         
     with col_chart2:
         st.subheader("Monthly Sales Trend Line Chart")
@@ -175,12 +175,12 @@ if page == "Sales Overview":
         )
         fig_monthly.update_traces(mode='lines+markers', line=dict(width=2.5))
         fig_monthly.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)')
-        st.plotly_chart(fig_monthly, use_container_width=True)
+        st.plotly_chart(fig_monthly, width='stretch')
 
 # --- PAGE 2: FORECAST EXPLORER ---
 elif page == "Forecast Explorer":
-    st.markdown("<h1 class='main-header'>🔮 Demand Forecast Explorer</h1>", unsafe_type=True)
-    st.markdown("<p class='sub-header'>Exploring future demand forecasts with confidence bounds and model error diagnostics.</p>", unsafe_type=True)
+    st.markdown("<h1 class='main-header'>🔮 Demand Forecast Explorer</h1>", unsafe_allow_html=True)
+    st.markdown("<p class='sub-header'>Exploring future demand forecasts with confidence bounds and model error diagnostics.</p>", unsafe_allow_html=True)
     
     if dashboard_data is None:
         st.warning("Please make sure the Jupyter Notebook is executed to precompute the modeling results.")
@@ -242,7 +242,7 @@ elif page == "Forecast Explorer":
             paper_bgcolor='rgba(0,0,0,0)',
             legend=dict(x=0.01, y=0.99)
         )
-        st.plotly_chart(fig_fc, use_container_width=True)
+        st.plotly_chart(fig_fc, width='stretch')
         
         # Visualizing model metrics and parameters
         st.markdown("### Model Diagnostics & Error Metrics")
@@ -258,8 +258,8 @@ elif page == "Forecast Explorer":
 
 # --- PAGE 3: ANOMALY REPORT ---
 elif page == "Anomaly Report":
-    st.markdown("<h1 class='main-header'>🚨 Sales Anomaly Detection Report</h1>", unsafe_type=True)
-    st.markdown("<p class='sub-header'>Reviewing automatically flagged weekly sales anomalies using Isolation Forest and Z-Score methods.</p>", unsafe_type=True)
+    st.markdown("<h1 class='main-header'>🚨 Sales Anomaly Detection Report</h1>", unsafe_allow_html=True)
+    st.markdown("<p class='sub-header'>Reviewing automatically flagged weekly sales anomalies using Isolation Forest and Z-Score methods.</p>", unsafe_allow_html=True)
     
     if dashboard_data is None:
         st.warning("Please make sure the Jupyter Notebook is executed to precompute the anomaly results.")
@@ -302,7 +302,7 @@ elif page == "Anomaly Report":
             plot_bgcolor='rgba(0,0,0,0)',
             paper_bgcolor='rgba(0,0,0,0)'
         )
-        st.plotly_chart(fig_anom, use_container_width=True)
+        st.plotly_chart(fig_anom, width='stretch')
         
         # Visualizing a table of detected anomalies
         st.markdown("### Flagged Anomaly Details")
@@ -315,7 +315,7 @@ elif page == "Anomaly Report":
                 'Anomaly Week Start': dashboard_data['anomalies_if']['dates'],
                 'Sales Revenue ($)': [f"${val:,.2f}" for val in dashboard_data['anomalies_if']['sales']]
             })
-            st.dataframe(df_if, use_container_width=True)
+            st.dataframe(df_if, width='stretch')
             
         with col_t2:
             st.subheader("Z-Score Detections (>2 Std Dev)")
@@ -323,12 +323,12 @@ elif page == "Anomaly Report":
                 'Anomaly Week Start': dashboard_data['anomalies_z']['dates'],
                 'Sales Revenue ($)': [f"${val:,.2f}" for val in dashboard_data['anomalies_z']['sales']]
             })
-            st.dataframe(df_z, use_container_width=True)
+            st.dataframe(df_z, width='stretch')
 
 # --- PAGE 4: PRODUCT DEMAND SEGMENTS ---
 elif page == "Product Demand Segments":
-    st.markdown("<h1 class='main-header'>🎯 Product Demand Segments</h1>", unsafe_type=True)
-    st.markdown("<p class='sub-header'>Reviewing K-Means demand clusters based on sales volume, average order values, growth rates, and volatility.</p>", unsafe_type=True)
+    st.markdown("<h1 class='main-header'>🎯 Product Demand Segments</h1>", unsafe_allow_html=True)
+    st.markdown("<p class='sub-header'>Reviewing K-Means demand clusters based on sales volume, average order values, growth rates, and volatility.</p>", unsafe_allow_html=True)
     
     if dashboard_data is None:
         st.warning("Please make sure the Jupyter Notebook is executed to precompute the segmentation results.")
@@ -346,7 +346,7 @@ elif page == "Product Demand Segments":
         # Rendering table with color-coded demand groups
         st.dataframe(
             df_seg[['Sub-Category', 'Total Revenue ($)', 'Demand Group']].sort_values(by='Total Revenue ($)', ascending=False),
-            use_container_width=True,
+            width='stretch',
             column_config={
                 'Total Revenue ($)': st.column_config.NumberColumn(format="$%.2f")
             }
