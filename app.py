@@ -198,7 +198,7 @@ elif page == "Forecast Explorer":
         st.warning("Please make sure the Jupyter Notebook is executed to precompute the modeling results.")
     else:
         # Rendering dropdown filters for forecasting segment
-        segment_type = st.selectbox("Select Segment View", ["Overall sales", "Furniture (Category)", "Technology (Category)", "Office Supplies (Category)", "West (Region)", "East (Region)"])
+        segment_type = st.selectbox("Select Segment View", ["Overall sales", "Furniture (Category)", "Technology (Category)", "Office Supplies (Category)", "West (Region)", "East (Region)", "Central (Region)", "South (Region)"])
         
         # Rendering slider for forecast horizon
         horizon_months = st.slider("Select Forecast Horizon (Months Ahead)", min_value=1, max_value=3, value=3)
