@@ -65,41 +65,4 @@ Developed a multi-page dashboard featuring:
    streamlit run app.py
    ```
 
----
 
-## 📦 How to Push Files to GitHub (Excluding `summary.pdf`)
-
-Follow these steps to initialize a Git repository and push your project files to GitHub while manually excluding the `summary.pdf` file:
-
-### Step 1: Initialize Git and Stage Files Selectively
-Open your terminal in the project root directory and run the following commands:
-```bash
-# 1. Initialize a new Git repository
-git init
-
-# 2. Add only the files and folders you want to track (excluding summary.pdf)
-git add analysis.ipynb app.py requirements.txt train.csv vgsales.csv dashboard_data.json README.md charts/
-
-# 3. Check status to verify that summary.pdf is NOT staged
-git status
-```
-*(In the output of `git status`, you will see `analysis.ipynb`, `app.py`, `train.csv`, `vgsales.csv`, `requirements.txt`, `dashboard_data.json`, `README.md`, and `charts/` listed under staged files, while `summary.pdf` will appear under untracked files and will NOT be committed).*
-
-### Step 2: Commit the Files
-Commit the staged files to your local repository:
-```bash
-git commit -m "Initialize Sales Forecasting & Demand Intelligence System"
-```
-
-### Step 3: Link to GitHub and Push
-Create a repository on GitHub (without initializing it with a README or gitignore), then link and push your code:
-```bash
-# 1. Rename your default branch to main
-git branch -M main
-
-# 2. Add the remote GitHub repository URL (replace with your actual repository URL)
-git remote add origin https://github.com/yourusername/your-repo-name.git
-
-# 3. Push your files to the main branch
-git push -u origin main
-```
