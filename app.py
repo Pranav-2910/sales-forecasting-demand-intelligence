@@ -14,76 +14,76 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Customizing the dashboard style using CSS for a premium B2B SaaS look
+# Customizing the dashboard style using CSS for a premium Midnight Navy look
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap');
     
     html, body, [class*="css"], .stApp {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
-        background-color: #f8fafc !important;
-        color: #0f172a !important;
+        background-color: #0b1329 !important;
+        color: #f8fafc !important;
     }
     
-    /* Enforcing readability for all body text, paragraphs, lists, spans, and labels */
+    /* Enforcing readability for all body text, paragraphs, lists, spans, and labels in dark mode */
     .stApp p, .stApp li, .stApp span, .stApp label {
-        color: #334155 !important;
+        color: #cbd5e1 !important;
     }
     
     .metric-card {
-        background: #ffffff !important;
+        background: #1c2541 !important;
         border-radius: 16px;
         padding: 1.5rem;
-        box-shadow: 0 10px 25px rgba(31, 58, 96, 0.03);
-        border: 1px solid rgba(226, 232, 240, 0.8) !important;
-        border-left: 6px solid #2f6cf6 !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        border-left: 6px solid #38bdf8 !important;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         margin-bottom: 1rem;
     }
     .metric-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 16px 32px rgba(31, 58, 96, 0.06);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
     }
     .metric-title {
         font-size: 0.85rem;
-        color: #64748b !important;
+        color: #94a3b8 !important;
         text-transform: uppercase;
         font-weight: 700;
         letter-spacing: 0.5px;
     }
     .metric-value {
         font-size: 2rem;
-        color: #0f172a !important;
+        color: #ffffff !important;
         font-weight: 800;
         margin-top: 0.25rem;
         letter-spacing: -0.5px;
     }
     
-    /* Styling headers */
+    /* Styling headers globally */
     h1, h2, h3, h4, h5, h6 {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
-        color: #0f172a !important;
+        color: #ffffff !important;
         font-weight: 700 !important;
     }
     
-    /* Horizontal checkboxes styling */
+    /* Horizontal checkboxes styling in dark mode */
     div[data-testid="stCheckbox"] {
-        background-color: #ffffff !important;
-        border: 1px solid #e2e8f0 !important;
+        background-color: #1c2541 !important;
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
         padding: 10px 18px;
         border-radius: 12px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         transition: all 0.2s ease;
         margin-bottom: 0.5rem;
     }
     div[data-testid="stCheckbox"]:hover {
-        border-color: #cbd5e1 !important;
-        background-color: #f8fafc !important;
+        border-color: #38bdf8 !important;
+        background-color: #232e52 !important;
     }
     
-    /* Force check label color */
+    /* Force check label color in dark mode */
     div[data-testid="stCheckbox"] label span p {
-        color: #0f172a !important;
+        color: #f8fafc !important;
         font-weight: 500;
     }
     
@@ -92,17 +92,17 @@ st.markdown("""
         gap: 12px;
     }
     
-    /* Enhancing form elements */
+    /* Enhancing form elements in dark mode */
     .stSelectbox, .stSlider {
-        background-color: #ffffff !important;
+        background-color: #1c2541 !important;
         border-radius: 12px;
         padding: 10px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
-        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
         margin-bottom: 1rem;
     }
 </style>
-""", unsafe_allow_html=True)
+""")
 
 # Loading the main Superstore Sales dataset
 @st.cache_data
@@ -267,7 +267,7 @@ if page == "Sales Overview":
             text_auto='.3s'
         )
         apply_premium_theme(fig_annual, title="Total Sales by Year")
-        st.plotly_chart(fig_annual, width='stretch')
+        st.plotly_chart(fig_annual, use_container_width=True)
         
     with col_chart2:
         # Aggregating sales by Month and Year
@@ -279,7 +279,7 @@ if page == "Sales Overview":
         )
         fig_monthly.update_traces(mode='lines+markers', line=dict(width=2.5))
         apply_premium_theme(fig_monthly, title="Monthly Sales Trend Line Chart")
-        st.plotly_chart(fig_monthly, width='stretch')
+        st.plotly_chart(fig_monthly, use_container_width=True)
 
 # --- PAGE 2: FORECAST EXPLORER ---
 elif page == "Forecast Explorer":
@@ -340,7 +340,7 @@ elif page == "Forecast Explorer":
         
         apply_premium_theme(fig_fc, title=f"3-Month Forecast Projection for {segment_type} using {best_model_name}")
         fig_fc.update_layout(legend=dict(x=0.01, y=0.99))
-        st.plotly_chart(fig_fc, width='stretch')
+        st.plotly_chart(fig_fc, use_container_width=True)
         
         # Visualizing model metrics and parameters
         st.markdown("### Model Diagnostics & Error Metrics")
@@ -442,7 +442,7 @@ elif page == "Anomaly Report":
         ))
         
         apply_premium_theme(fig_anom, title="Weekly Sales Trend with Anomaly Flags")
-        st.plotly_chart(fig_anom, width='stretch')
+        st.plotly_chart(fig_anom, use_container_width=True)
         
         # Visualizing a table of detected anomalies
         st.markdown("### Flagged Anomaly Details")
@@ -455,7 +455,7 @@ elif page == "Anomaly Report":
                 'Anomaly Week Start': dashboard_data['anomalies_if']['dates'],
                 'Sales Revenue ($)': [f"${val:,.2f}" for val in dashboard_data['anomalies_if']['sales']]
             })
-            st.dataframe(df_if, width='stretch')
+            st.dataframe(df_if, use_container_width=True)
             
         with col_t2:
             st.subheader("Z-Score Detections (>2 Std Dev)")
@@ -463,7 +463,7 @@ elif page == "Anomaly Report":
                 'Anomaly Week Start': dashboard_data['anomalies_z']['dates'],
                 'Sales Revenue ($)': [f"${val:,.2f}" for val in dashboard_data['anomalies_z']['sales']]
             })
-            st.dataframe(df_z, width='stretch')
+            st.dataframe(df_z, use_container_width=True)
             
         st.markdown("---")
         st.markdown("### 🔍 Detailed Transaction Drilldown for Anomalous Weeks")
@@ -487,7 +487,7 @@ elif page == "Anomaly Report":
                 top_tx = weekly_transactions.sort_values(by='Sales', ascending=False).head(5)[
                     ['Order ID', 'Order Date', 'Customer Name', 'Category', 'Sub-Category', 'Sales', 'Region']
                 ]
-                st.dataframe(top_tx, width='stretch')
+                st.dataframe(top_tx, use_container_width=True)
                 
                 # Plotly breakdown by Category for this anomalous week
                 cat_breakdown = weekly_transactions.groupby('Category')['Sales'].sum().reset_index()
@@ -497,7 +497,7 @@ elif page == "Anomaly Report":
                     color_discrete_sequence=px.colors.qualitative.Pastel
                 )
                 apply_premium_theme(fig_cat_breakdown, is_pie=True)
-                st.plotly_chart(fig_cat_breakdown, width='stretch')
+                st.plotly_chart(fig_cat_breakdown, use_container_width=True)
             else:
                 st.info("No transaction-level details found for this specific week.")
 
@@ -525,7 +525,7 @@ elif page == "Product Demand Segments":
         )
         fig_cluster.update_layout(xaxis=dict(tickangle=45))
         apply_premium_theme(fig_cluster, title="Product Demand Segment Clustering Breakdown")
-        st.plotly_chart(fig_cluster, width='stretch')
+        st.plotly_chart(fig_cluster, use_container_width=True)
         
         # Loading and displaying the cluster assignment table
         st.markdown("### Cluster Assignment & Stocking Strategies")
@@ -533,7 +533,7 @@ elif page == "Product Demand Segments":
         # Rendering table with color-coded demand groups
         st.dataframe(
             df_seg[['Sub-Category', 'Total Revenue ($)', 'Demand Group']].sort_values(by='Total Revenue ($)', ascending=False),
-            width='stretch',
+            use_container_width=True,
             column_config={
                 'Total Revenue ($)': st.column_config.NumberColumn(format="$%.2f")
             }
