@@ -132,6 +132,7 @@ dashboard_data = load_precomputed_data()
 # Helper to apply a premium theme to all Plotly figures
 def apply_premium_theme(fig, title=None, is_pie=False):
     fig.update_layout(
+        template="plotly_dark",
         font_family="'Plus Jakarta Sans', sans-serif",
         title={
             'text': title if title else (fig.layout.title.text if fig.layout.title else ""),
@@ -139,7 +140,7 @@ def apply_premium_theme(fig, title=None, is_pie=False):
             'x': 0.5,
             'xanchor': 'center',
             'yanchor': 'top',
-            'font': {'size': 16, 'color': '#0f172a', 'family': "'Plus Jakarta Sans', sans-serif", 'weight': 'bold'}
+            'font': {'size': 16, 'color': '#ffffff', 'family': "'Plus Jakarta Sans', sans-serif", 'weight': 'bold'}
         },
         plot_bgcolor='rgba(0,0,0,0)',
         paper_bgcolor='rgba(0,0,0,0)',
@@ -147,27 +148,27 @@ def apply_premium_theme(fig, title=None, is_pie=False):
     )
     if not is_pie:
         fig.update_xaxes(
-            gridcolor='#f1f5f9',
-            linecolor='#e2e8f0',
-            tickfont=dict(color='#64748b', size=10, family="'Plus Jakarta Sans', sans-serif"),
-            title_font=dict(color='#475569', size=11, family="'Plus Jakarta Sans', sans-serif")
+            gridcolor='rgba(255,255,255,0.05)',
+            linecolor='rgba(255,255,255,0.1)',
+            tickfont=dict(color='#94a3b8', size=10, family="'Plus Jakarta Sans', sans-serif"),
+            title_font=dict(color='#cbd5e1', size=11, family="'Plus Jakarta Sans', sans-serif")
         )
         fig.update_yaxes(
-            gridcolor='#f1f5f9',
-            linecolor='#e2e8f0',
-            tickfont=dict(color='#64748b', size=10, family="'Plus Jakarta Sans', sans-serif"),
-            title_font=dict(color='#475569', size=11, family="'Plus Jakarta Sans', sans-serif")
+            gridcolor='rgba(255,255,255,0.05)',
+            linecolor='rgba(255,255,255,0.1)',
+            tickfont=dict(color='#94a3b8', size=10, family="'Plus Jakarta Sans', sans-serif"),
+            title_font=dict(color='#cbd5e1', size=11, family="'Plus Jakarta Sans', sans-serif")
         )
     return fig
 
 # Rendering the main dashboard banner at the top
 st.markdown("""
-<div style="background: linear-gradient(135deg, #1f3a60 0%, #0b1a30 100%); padding: 1.8rem; border-radius: 20px; margin-bottom: 1.5rem; box-shadow: 0 10px 30px rgba(13, 30, 54, 0.15);">
+<div style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); padding: 1.8rem; border-radius: 20px; margin-bottom: 1.5rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.05);">
     <div style="display: flex; align-items: center; gap: 15px;">
         <span style="font-size: 2.8rem; line-height: 1;">⚡</span>
         <div>
-            <h1 style="margin: 0; font-size: 2.2rem; font-weight: 800; color: #ffffff; letter-spacing: -0.5px;">Demand Intelligence & Sales Forecasting Portal</h1>
-            <p style="margin: 0.2rem 0 0 0; font-size: 1rem; color: #94a3b8; font-weight: 400;">Powered by Prophet, SARIMA & XGBoost Machine Learning Models</p>
+            <h1 style="margin: 0; font-size: 2.2rem; font-weight: 800; color: #ffffff !important; letter-spacing: -0.5px; font-family: 'Plus Jakarta Sans', sans-serif;">Demand Intelligence & Sales Forecasting Portal</h1>
+            <p style="margin: 0.2rem 0 0 0; font-size: 1rem; color: #cbd5e1 !important; font-weight: 400; font-family: 'Plus Jakarta Sans', sans-serif;">Powered by Prophet, SARIMA & XGBoost Machine Learning Models</p>
         </div>
     </div>
 </div>
