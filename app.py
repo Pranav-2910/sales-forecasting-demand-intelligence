@@ -17,7 +17,7 @@ st.set_page_config(
 # Customizing the dashboard style using CSS for a premium Midnight Navy look
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
     
     html, body, [class*="css"], .stApp {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
@@ -102,7 +102,7 @@ st.markdown("""
         margin-bottom: 1rem;
     }
 </style>
-""")
+""", unsafe_allow_html=True)
 
 # Loading the main Superstore Sales dataset
 @st.cache_data
@@ -455,7 +455,7 @@ elif page == "Anomaly Report":
                 'Anomaly Week Start': dashboard_data['anomalies_if']['dates'],
                 'Sales Revenue ($)': [f"${val:,.2f}" for val in dashboard_data['anomalies_if']['sales']]
             })
-            st.dataframe(df_if, use_container_width=True)
+            st.dataframe(df_if)
             
         with col_t2:
             st.subheader("Z-Score Detections (>2 Std Dev)")
@@ -463,7 +463,7 @@ elif page == "Anomaly Report":
                 'Anomaly Week Start': dashboard_data['anomalies_z']['dates'],
                 'Sales Revenue ($)': [f"${val:,.2f}" for val in dashboard_data['anomalies_z']['sales']]
             })
-            st.dataframe(df_z, use_container_width=True)
+            st.dataframe(df_z)
             
         st.markdown("---")
         st.markdown("### 🔍 Detailed Transaction Drilldown for Anomalous Weeks")
@@ -487,7 +487,7 @@ elif page == "Anomaly Report":
                 top_tx = weekly_transactions.sort_values(by='Sales', ascending=False).head(5)[
                     ['Order ID', 'Order Date', 'Customer Name', 'Category', 'Sub-Category', 'Sales', 'Region']
                 ]
-                st.dataframe(top_tx, use_container_width=True)
+                st.dataframe(top_tx)
                 
                 # Plotly breakdown by Category for this anomalous week
                 cat_breakdown = weekly_transactions.groupby('Category')['Sales'].sum().reset_index()
@@ -533,7 +533,6 @@ elif page == "Product Demand Segments":
         # Rendering table with color-coded demand groups
         st.dataframe(
             df_seg[['Sub-Category', 'Total Revenue ($)', 'Demand Group']].sort_values(by='Total Revenue ($)', ascending=False),
-            use_container_width=True,
             column_config={
                 'Total Revenue ($)': st.column_config.NumberColumn(format="$%.2f")
             }
