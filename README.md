@@ -1,68 +1,93 @@
 # End-to-End Sales Forecasting & Demand Intelligence System
 
-An intelligent demand forecasting, anomaly detection, and product segmentation system designed for retail and e-commerce supply chains. This repository contains the complete capstone project codebase, models, and interactive dashboard.
+An enterprise-grade sales forecasting, anomaly detection, and demand intelligence system built for retail and e-commerce supply chains. This repository contains the complete analytical workflow, precomputed modeling results, and an interactive Streamlit dashboard.
 
 ---
 
-## 📋 Overview of Processes Performed
+## 🎯 Business Problem & System Architecture
 
-### Task 1 — Data Loading, Cleaning & Deep Exploration
-* **Date Parsing**: Formatted and parsed transaction `Order Date` and `Ship Date` columns.
-* **Feature Extraction**: Generated temporal features: `Year`, `Month`, `Week_Number`, `Day_of_Week`, `Quarter`, and `Season` (Winter, Spring, Summer, Autumn).
-* **Missing Value Resolution**: Checked for duplicates (0 found) and handled missing `Postal Code` fields by substituting zero.
-* **Multi-Source Data Merging**: Cleaned the supplementary Video Game Sales dataset (`vgsales.csv`) and grouped it by Year to calculate global and regional gaming demand, merging it with retail sales to analyze cross-industry annual correlations.
-* **Key EDA Findings**:
-  1. **Highest Revenue Category**: *Technology* generated the highest total revenue ($836k), followed by *Furniture* ($742k) and *Office Supplies* ($719k).
-  2. **Most Consistent Growth**: The *West Region* showed the most consistent sales growth and highest total volume ($725k), with stable positive growth year-over-year.
-  3. **Shipping Duration**: Measured an overall average order-to-ship time of **3.96 days**, with no statistically significant regional variance (ranging from 3.90 to 4.06 days).
-  4. **Seasonal Spikes**: Identified consistent annual sales surges in **November and December**, driven by Q4 holiday shopping.
+Every retail and e-commerce business must solve the critical question: *"How much of each product will we sell next month, and will we have enough stock to meet that demand?"* 
+* **Overstocking** wastes capital and increases warehousing costs.
+* **Understocking** leads to lost revenue, stockouts, and customer dissatisfaction.
 
-### Task 2 — Time Series Analysis & Decomposition
-* **Trend Visualization**: Plotted the continuous 4-year monthly sales curve.
-* **Additive Decomposition**: Broke the sales signal into **Trend** (showing continuous upward growth), **Seasonal** (showing clear annual patterns peaking in Q4), and **Residual** (noise) components.
-* **Stationarity Testing**: Executed the Augmented Dickey-Fuller (ADF) test, showing the original series was non-stationary ($p$-value > 0.05). Applied first-order differencing to successfully stabilize the mean and achieve stationarity ($p$-value < 0.01).
-
-### Task 3 — Sales Forecasting (Model Comparison)
-Evaluated three models on a 6-month validation test set (July 2018 – December 2018):
-1. **SARIMA**: Performed a parameter grid search to find the optimal seasonal model (`SARIMAX(1,1,1)x(1,1,0)[12]`).
-2. **Facebook Prophet**: Fitted the additive forecasting model on monthly totals, and fitted a daily Prophet model to isolate weekly and yearly seasonality patterns.
-3. **XGBoost Regressor**: Formulated the time series as a supervised ML problem by engineering feature lags (Lag 1, Lag 2, Lag 3), a 3-month rolling average, and dummy season columns. Generated a 3-month future forecast recursively.
-* **Production Recommendation**: **Facebook Prophet** was recommended for production use as it yielded the lowest validation errors:
-  * **Prophet MAE**: $14,501.23 | **RMSE**: $19,156.48 | **MAPE**: **17.76%**
-  * *SARIMA MAPE*: 28.20% | *XGBoost MAPE*: 28.23%
-
-### Task 4 — Product Category & Region Level Forecasting
-* Retrained the best performing model (Prophet) separately on five distinct segments: *Furniture*, *Technology*, *Office Supplies*, *West Region*, and *East Region*.
-* Plotted the forecasts together to identify segment growth, showing **Technology** category as the strongest upcoming growth driver in Q1 2019.
-
-### Task 5 — Anomaly Detection in Sales Data
-* **Isolation Forest**: Flagged weekly sales outliers (5% contamination threshold) and plotted them as scatter points.
-* **Z-Score Detection**: Flagged weekly sales deviating by $>2$ standard deviations from a 12-week rolling mean.
-* **Comparison & Explanations**: The two methods agreed on major seasonal anomalies: holiday shopping spikes (late November and mid-December) and the post-holiday sales dip (early January).
-
-### Task 6 — Product Demand Segmentation using K-Means
-* Grouped transactions by product sub-category and engineered four demand metrics: *Total Sales*, *Volatility* (standard deviation of monthly sales), *Average Order Value*, and *YoY Growth*.
-* Applied the **Elbow Method** to identify the optimal number of clusters ($K=4$).
-* Standardized features, ran **K-Means**, and projected assignments in 2D using **Principal Component Analysis (PCA)**. Classified categories into four profiles (e.g. *High Volume High Volatility* vs. *High Value Premium*) to assign tailored warehouse stocking strategies.
-
-### Task 7 — Interactive Streamlit Dashboard (`app.py`)
-Developed a multi-page dashboard featuring:
-* **Page 1: Sales Overview**: Interactive metrics and Plotly charts filtered dynamically by region/category.
-* **Page 2: Forecast Explorer**: Displays predicted sales and confidence bounds for selected segments and horizons.
-* **Page 3: Anomaly Report**: Interactive scatter plots showing weekly anomaly flags and data tables.
-* **Page 4: Product Demand Segments**: Displays K-Means cluster assignments and warehouse stocking recommendations.
+This system resolves this challenge by providing:
+1. **Time Series Decomposition**: Isolating long-term trends, annual seasonal patterns, and irregular residuals.
+2. **Comparative Forecasting Models**: Implementing and validating **SARIMA**, **Facebook Prophet**, and **XGBoost** on a 6-month holdout set.
+3. **Multi-Segment Forecasting**: Running segment-level forecasting for 8 category and regional dimensions.
+4. **Dual-Method Anomaly Detection**: Flagging sales spikes and drops using **Isolation Forest** and **rolling Z-Score** thresholds.
+5. **Product Demand Segmentation**: Clustering products into 4 distinct groups using **K-Means Clustering** and **PCA** to assign tailored warehousing policies.
+6. **Executive Dashboard**: An interactive decision-support interface for supply chain managers and CFOs.
 
 ---
 
-## 🚀 How to Run the Dashboard Locally
+## 📈 Detailed Methodology & Processes Performed
 
-1. Install the required dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Run the Streamlit web application:
-   ```bash
-   streamlit run app.py
-   ```
+### 1. Data Exploration, Cleaning & Feature Engineering
+* **Date Manipulation**: Parsing raw strings into unified datetime objects for `Order Date` and `Ship Date`.
+* **Feature Extraction**: Engineering temporal variables: `Year`, `Month`, `Week_Number`, `Day_of_Week`, `Quarter`, and `Season` (Winter, Spring, Summer, Autumn).
+* **Missing Value Resolution**: Validating data integrity, checking for duplicates (0 found), and imputing missing `Postal Code` entries with zero.
+* **Cross-Industry Analysis**: Merging retail transaction datasets with a global Video Game Sales dataset (`vgsales.csv`) grouped by Year to calculate annual Pearson correlations.
 
+### 2. Time Series Analysis & Stationarity
+* **Additive Decomposition**: Isolating the monthly sales trend, annual seasonal peaks (predictable Q4 surges), and residuals.
+* **Augmented Dickey-Fuller (ADF) Test**: Evaluating stationarity. The original series was non-stationary ($p$-value > 0.05), so we applied first-order differencing to successfully stabilize the mean ($p$-value < 0.01).
 
+### 3. Model Comparison & Forecast Evaluation
+We trained three models on 42 months of historical data and validated them on a 6-month holdout set (July 2018 – December 2018):
+
+| Model | MAE ($) | RMSE ($) | MAPE (%) | Month 1 Forecast ($) | Month 2 Forecast ($) | Month 3 Forecast ($) |
+|---|---|---|---|---|---|---|
+| **SARIMA** | 22,116.28 | 25,392.80 | 28.20% | 59,859.64 | 42,533.52 | 60,410.31 |
+| **Prophet (Best)** | **14,501.23** | **19,156.48** | **17.76%** | **42,548.14** | **33,310.13** | **80,304.67** |
+| **XGBoost** | 23,555.99 | 26,783.32 | 28.23% | 43,347.95 | 24,110.70 | 51,676.09 |
+
+* **Prophet** outperformed the baselines, offering a **37% relative accuracy improvement** (MAPE of 17.76% vs. 28.2% for SARIMA).
+* **Segment-Level Forecasting**: Retrained Prophet models separately for categories (Technology, Furniture, Office Supplies) and regions (East, West, Central, South).
+
+### 4. Outlier & Anomaly Detection
+* **Isolation Forest**: Flagging multi-dimensional outliers based on isolation paths with a 5% contamination factor.
+* **Z-Score Detection**: Flagging weeks where sales deviate by $>2$ standard deviations from a 12-week rolling average.
+* **Core Findings**: Successfully identified Black Friday/Christmas demand surges and the post-holiday sales dip in early January.
+
+### 5. Product Segmentation (K-Means Clustering)
+* Grouped products by sub-category and engineered four attributes: *Total Sales*, *Volatility* (standard deviation of monthly sales), *Average Order Value (AOV)*, and *YoY Growth Rate*.
+* Identified the optimal cluster count ($K=4$) using the **Elbow Method**, scaling features via `StandardScaler`, and projecting the 4 clusters in a 2D space using **PCA**.
+
+---
+
+## 🛠️ Recommended Inventory Stocking Strategies
+
+| Demand Group | Sub-Categories | Recommended Stocking Policy |
+|---|---|---|
+| **High Volume, High Volatility** | Binders, Storage, Paper | Maintain dynamic safety stock buffers (20-30%) to handle Q4 spikes. |
+| **High Value, Premium** | Copiers, Phones, Machines | Keep safety stock low (1-2 units) and fulfill orders on demand. |
+| **Moderate Volume, Growing** | Accessories, Appliances, Art | Plan standard safety stock (1.5x lead time demand) with quarterly re-orders. |
+| **Low Volume, Low Growth** | Bookcases, Chairs, Tables, Fasteners | Minimize inventory to reduce holding costs; transition to dropshipping. |
+
+---
+
+## 🚀 Setup & Execution
+
+### 1. Installation
+Clone this repository and install the dependencies:
+```bash
+# Installing the required Python packages
+pip install -r requirements.txt
+```
+
+### 2. Launch the Streamlit Web Application
+Run the interactive dashboard locally:
+```bash
+# Starting the Streamlit server
+streamlit run app.py
+```
+
+---
+
+## 📁 Repository Structure
+* **`analysis.ipynb`**: Execution code for data cleaning, stationarity tests, model evaluation, and K-Means.
+* **`app.py`**: Interative Streamlit application with premium UI/UX styles and Plotly visual themes.
+* **`dashboard_data.json`**: Pre-calculated metrics, forecasts, and anomaly flags for instant dashboard loads.
+* **`requirements.txt`**: Documented project dependencies list.
+* **`charts/`**: Folder containing the 16 generated PNG chart images.
+* **`train.csv`** & **`vgsales.csv`**: Project datasets.

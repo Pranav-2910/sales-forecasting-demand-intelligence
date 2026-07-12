@@ -14,43 +14,80 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Customizing the dashboard style using CSS for a premium look
+# Customizing the dashboard style using CSS for a premium B2B SaaS look
 st.markdown("""
 <style>
-    .reportview-container {
-        background: #f8f9fa;
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    
+    html, body, [class*="css"], .stApp {
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        background-color: #f8fafc;
     }
-    .main-header {
-        font-size: 2.2rem;
-        color: #1f3a60;
-        font-weight: 800;
-        margin-bottom: 0.5rem;
-        text-align: left;
-    }
-    .sub-header {
-        font-size: 1.1rem;
-        color: #5a6e85;
-        margin-bottom: 2rem;
-    }
+    
     .metric-card {
-        background-color: white;
-        border-radius: 12px;
+        background: #ffffff;
+        border-radius: 16px;
         padding: 1.5rem;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        border-left: 5px solid #2f6cf6;
+        box-shadow: 0 10px 25px rgba(31, 58, 96, 0.03);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        border-left: 6px solid #2f6cf6;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         margin-bottom: 1rem;
     }
+    .metric-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(31, 58, 96, 0.06);
+    }
     .metric-title {
-        font-size: 0.9rem;
-        color: #7a8c9e;
+        font-size: 0.85rem;
+        color: #64748b;
         text-transform: uppercase;
-        font-weight: 600;
+        font-weight: 700;
+        letter-spacing: 0.5px;
     }
     .metric-value {
-        font-size: 1.8rem;
-        color: #1f3a60;
-        font-weight: 700;
-        margin-top: 0.2rem;
+        font-size: 2rem;
+        color: #0f172a;
+        font-weight: 800;
+        margin-top: 0.25rem;
+        letter-spacing: -0.5px;
+    }
+    
+    /* Styling headers */
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        color: #0f172a !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Horizontal checkboxes styling */
+    div[data-testid="stCheckbox"] {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        padding: 10px 18px;
+        border-radius: 12px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        transition: all 0.2s ease;
+        margin-bottom: 0.5rem;
+    }
+    div[data-testid="stCheckbox"]:hover {
+        border-color: #cbd5e1;
+        background-color: #f8fafc;
+    }
+    
+    /* Segmented controls or radio layout custom styling */
+    div[data-testid="stRadio"] > div {
+        gap: 12px;
+    }
+    
+    /* Enhancing form elements */
+    .stSelectbox, .stSlider {
+        background-color: #ffffff;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
+        border: 1px solid #e2e8f0;
+        margin-bottom: 1rem;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -80,20 +117,64 @@ def load_precomputed_data():
 df = load_raw_data()
 dashboard_data = load_precomputed_data()
 
+# Helper to apply a premium theme to all Plotly figures
+def apply_premium_theme(fig, title=None, is_pie=False):
+    fig.update_layout(
+        font_family="'Plus Jakarta Sans', sans-serif",
+        title={
+            'text': title if title else (fig.layout.title.text if fig.layout.title else ""),
+            'y': 0.95,
+            'x': 0.5,
+            'xanchor': 'center',
+            'yanchor': 'top',
+            'font': {'size': 16, 'color': '#0f172a', 'family': "'Plus Jakarta Sans', sans-serif", 'weight': 'bold'}
+        },
+        plot_bgcolor='rgba(0,0,0,0)',
+        paper_bgcolor='rgba(0,0,0,0)',
+        margin=dict(l=50, r=50, t=65, b=50)
+    )
+    if not is_pie:
+        fig.update_xaxes(
+            gridcolor='#f1f5f9',
+            linecolor='#e2e8f0',
+            tickfont=dict(color='#64748b', size=10, family="'Plus Jakarta Sans', sans-serif"),
+            title_font=dict(color='#475569', size=11, family="'Plus Jakarta Sans', sans-serif")
+        )
+        fig.update_yaxes(
+            gridcolor='#f1f5f9',
+            linecolor='#e2e8f0',
+            tickfont=dict(color='#64748b', size=10, family="'Plus Jakarta Sans', sans-serif"),
+            title_font=dict(color='#475569', size=11, family="'Plus Jakarta Sans', sans-serif")
+        )
+    return fig
+
+# Rendering the main dashboard banner at the top
+st.markdown("""
+<div style="background: linear-gradient(135deg, #1f3a60 0%, #0b1a30 100%); padding: 1.8rem; border-radius: 20px; margin-bottom: 1.5rem; box-shadow: 0 10px 30px rgba(13, 30, 54, 0.15);">
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <span style="font-size: 2.8rem; line-height: 1;">⚡</span>
+        <div>
+            <h1 style="margin: 0; font-size: 2.2rem; font-weight: 800; color: #ffffff; letter-spacing: -0.5px;">Demand Intelligence & Sales Forecasting Portal</h1>
+            <p style="margin: 0.2rem 0 0 0; font-size: 1rem; color: #94a3b8; font-weight: 400;">Powered by Prophet, SARIMA & XGBoost Machine Learning Models</p>
+        </div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
 # Rendering the top horizontal navigation bar
-st.markdown("<h3 style='color: #1f3a60; font-weight: 700; margin-bottom: 0.5rem;'>Dashboard Navigation</h3>", unsafe_allow_html=True)
+st.markdown("<h4 style='color: #475569; font-weight: 600; margin-bottom: 0.5rem;'>Dashboard Navigation</h4>", unsafe_allow_html=True)
 page = st.radio(
     "Select Dashboard Page",
     ["Sales Overview", "Forecast Explorer", "Anomaly Report", "Product Demand Segments"],
     horizontal=True,
     label_visibility="collapsed"
 )
-st.markdown("---")
+st.markdown("<hr style='margin: 1.5rem 0; border: none; border-top: 1px solid #e2e8f0;'>", unsafe_allow_html=True)
 
 # --- PAGE 1: SALES OVERVIEW ---
 if page == "Sales Overview":
-    st.markdown("<h1 class='main-header'>📊 Sales Overview Dashboard</h1>", unsafe_allow_html=True)
-    st.markdown("<p class='sub-header'>Analyzing historical sales trends, geographic distribution, and performance by category.</p>", unsafe_allow_html=True)
+    st.markdown("<h2 style='margin-bottom: 0.5rem;'>📊 Sales Overview Dashboard</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='color: #64748b; font-size: 1rem; margin-bottom: 1.5rem;'>Analyzing historical sales trends, geographic distribution, and performance by category.</p>", unsafe_allow_html=True)
     
     # Implementing interactive filters as horizontal checkboxes
     st.markdown("### Interactive Filters")
@@ -164,7 +245,6 @@ if page == "Sales Overview":
     col_chart1, col_chart2 = st.columns(2)
     
     with col_chart1:
-        st.subheader("Total Sales by Year")
         # Aggregating sales by Year
         annual_sales = df_filtered.groupby('Year')['Sales'].sum().reset_index()
         fig_annual = px.bar(
@@ -173,11 +253,10 @@ if page == "Sales Overview":
             color_discrete_sequence=['#2f6cf6'],
             text_auto='.3s'
         )
-        fig_annual.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)')
+        apply_premium_theme(fig_annual, title="Total Sales by Year")
         st.plotly_chart(fig_annual, width='stretch')
         
     with col_chart2:
-        st.subheader("Monthly Sales Trend Line Chart")
         # Aggregating sales by Month and Year
         monthly_sales = df_filtered.resample('MS', on='Order Date')['Sales'].sum().reset_index()
         fig_monthly = px.line(
@@ -186,13 +265,13 @@ if page == "Sales Overview":
             color_discrete_sequence=['#ff7f0e']
         )
         fig_monthly.update_traces(mode='lines+markers', line=dict(width=2.5))
-        fig_monthly.update_layout(plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)')
+        apply_premium_theme(fig_monthly, title="Monthly Sales Trend Line Chart")
         st.plotly_chart(fig_monthly, width='stretch')
 
 # --- PAGE 2: FORECAST EXPLORER ---
 elif page == "Forecast Explorer":
-    st.markdown("<h1 class='main-header'>🔮 Demand Forecast Explorer</h1>", unsafe_allow_html=True)
-    st.markdown("<p class='sub-header'>Exploring future demand forecasts with confidence bounds and model error diagnostics.</p>", unsafe_allow_html=True)
+    st.markdown("<h2 style='margin-bottom: 0.5rem;'>🔮 Demand Forecast Explorer</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='color: #64748b; font-size: 1rem; margin-bottom: 1.5rem;'>Exploring future demand forecasts with confidence bounds and model error diagnostics.</p>", unsafe_allow_html=True)
     
     if dashboard_data is None:
         st.warning("Please make sure the Jupyter Notebook is executed to precompute the modeling results.")
@@ -234,7 +313,7 @@ elif page == "Forecast Explorer":
             x=hist_monthly['Order Date'].iloc[-12:], 
             y=hist_monthly['Sales'].iloc[-12:], 
             name='Historical (Last 12M)', 
-            line=dict(color='#1f77b4', width=3)
+            line=dict(color='#2f6cf6', width=3)
         ))
         
         # Forecast trace
@@ -246,14 +325,8 @@ elif page == "Forecast Explorer":
             marker=dict(size=8, symbol='square')
         ))
         
-        fig_fc.update_layout(
-            title=f"3-Month Forecast Projection for {segment_type} using {best_model_name}",
-            xaxis_title="Date",
-            yaxis_title="Total Monthly Sales ($)",
-            plot_bgcolor='rgba(0,0,0,0)',
-            paper_bgcolor='rgba(0,0,0,0)',
-            legend=dict(x=0.01, y=0.99)
-        )
+        apply_premium_theme(fig_fc, title=f"3-Month Forecast Projection for {segment_type} using {best_model_name}")
+        fig_fc.update_layout(legend=dict(x=0.01, y=0.99))
         st.plotly_chart(fig_fc, width='stretch')
         
         # Visualizing model metrics and parameters
@@ -318,8 +391,8 @@ elif page == "Forecast Explorer":
 
 # --- PAGE 3: ANOMALY REPORT ---
 elif page == "Anomaly Report":
-    st.markdown("<h1 class='main-header'>🚨 Sales Anomaly Detection Report</h1>", unsafe_allow_html=True)
-    st.markdown("<p class='sub-header'>Reviewing automatically flagged weekly sales anomalies using Isolation Forest and Z-Score methods.</p>", unsafe_allow_html=True)
+    st.markdown("<h2 style='margin-bottom: 0.5rem;'>🚨 Sales Anomaly Detection Report</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='color: #64748b; font-size: 1rem; margin-bottom: 1.5rem;'>Reviewing automatically flagged weekly sales anomalies using Isolation Forest and Z-Score methods.</p>", unsafe_allow_html=True)
     
     if dashboard_data is None:
         st.warning("Please make sure the Jupyter Notebook is executed to precompute the anomaly results.")
@@ -355,13 +428,7 @@ elif page == "Anomaly Report":
             marker=dict(color='purple', size=10, symbol='circle-open', line=dict(width=2))
         ))
         
-        fig_anom.update_layout(
-            title="Weekly Sales Trend with Anomaly Flags",
-            xaxis_title="Date",
-            yaxis_title="Weekly Sales Revenue ($)",
-            plot_bgcolor='rgba(0,0,0,0)',
-            paper_bgcolor='rgba(0,0,0,0)'
-        )
+        apply_premium_theme(fig_anom, title="Weekly Sales Trend with Anomaly Flags")
         st.plotly_chart(fig_anom, width='stretch')
         
         # Visualizing a table of detected anomalies
@@ -416,14 +483,15 @@ elif page == "Anomaly Report":
                     title=f"Category Contribution in Week {selected_anomaly_week}",
                     color_discrete_sequence=px.colors.qualitative.Pastel
                 )
+                apply_premium_theme(fig_cat_breakdown, is_pie=True)
                 st.plotly_chart(fig_cat_breakdown, width='stretch')
             else:
                 st.info("No transaction-level details found for this specific week.")
 
 # --- PAGE 4: PRODUCT DEMAND SEGMENTS ---
 elif page == "Product Demand Segments":
-    st.markdown("<h1 class='main-header'>🎯 Product Demand Segments</h1>", unsafe_allow_html=True)
-    st.markdown("<p class='sub-header'>Reviewing K-Means demand clusters based on sales volume, average order values, growth rates, and volatility.</p>", unsafe_allow_html=True)
+    st.markdown("<h2 style='margin-bottom: 0.5rem;'>🎯 Product Demand Segments</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='color: #64748b; font-size: 1rem; margin-bottom: 1.5rem;'>Reviewing K-Means demand clusters based on sales volume, average order values, growth rates, and volatility.</p>", unsafe_allow_html=True)
     
     if dashboard_data is None:
         st.warning("Please make sure the Jupyter Notebook is executed to precompute the segmentation results.")
@@ -432,8 +500,19 @@ elif page == "Product Demand Segments":
         df_seg = pd.DataFrame(dashboard_data['product_segments'])
         df_seg.columns = ['Sub-Category', 'Total Revenue ($)', 'Demand Group', 'Cluster ID']
         
-        # Visualizing the 2D cluster distribution (simulated PCA or load coordinates from notebook)
+        # Visualizing the 2D cluster distribution via a premium bubble chart
         st.markdown("### Demand Clusters Distribution")
+        
+        fig_cluster = px.scatter(
+            df_seg, x='Sub-Category', y='Total Revenue ($)', 
+            color='Demand Group', size='Total Revenue ($)', 
+            hover_name='Sub-Category',
+            color_discrete_sequence=px.colors.qualitative.Bold,
+            size_max=35
+        )
+        fig_cluster.update_layout(xaxis=dict(tickangle=45))
+        apply_premium_theme(fig_cluster, title="Product Demand Segment Clustering Breakdown")
+        st.plotly_chart(fig_cluster, width='stretch')
         
         # Loading and displaying the cluster assignment table
         st.markdown("### Cluster Assignment & Stocking Strategies")
