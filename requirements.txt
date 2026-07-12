@@ -1,13 +1,4 @@
-pandas<3.0
-numpy<2.0
-statsmodels
-prophet
-xgboost
-scikit-learn
-matplotlib
-seaborn
-streamlit
-plotly
-python-docx
-nbformat
-nbconvert
+streamlit==1.38.0
+pandas==2.2.2
+numpy==1.26.4
+plotly==5.22.0
