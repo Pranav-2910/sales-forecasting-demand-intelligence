@@ -17,7 +17,7 @@ st.set_page_config(
 # Customizing the dashboard style using CSS for a premium Midnight Navy look
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap');
     
     html, body, [class*="css"], .stApp {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
@@ -26,7 +26,7 @@ st.markdown("""
     }
     
     /* Enforcing readability for all body text, paragraphs, lists, spans, and labels in dark mode */
-    .stApp p, .stApp li, .stApp span, .stApp label {
+    .stApp p, .stApp li, .stApp span, .stApp label, .stApp strong, .stApp em, .stApp b, .stApp i {
         color: #cbd5e1 !important;
     }
     
@@ -64,6 +64,35 @@ st.markdown("""
         font-family: 'Plus Jakarta Sans', sans-serif !important;
         color: #ffffff !important;
         font-weight: 700 !important;
+    }
+    
+    /* Styling static tables for dark mode to prevent white-background clashing and invisible text */
+    .stApp table {
+        background-color: #1c2541 !important;
+        color: #f8fafc !important;
+        border-collapse: collapse !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        width: 100% !important;
+        margin: 1rem 0 !important;
+    }
+    .stApp th {
+        background-color: #232e52 !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        padding: 12px 16px !important;
+        text-align: left !important;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .stApp td {
+        padding: 12px 16px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        color: #cbd5e1 !important;
+        background-color: #1c2541 !important;
+    }
+    .stApp tr:hover td {
+        background-color: #232e52 !important;
     }
     
     /* Horizontal checkboxes styling in dark mode */
