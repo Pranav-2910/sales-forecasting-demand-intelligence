@@ -296,7 +296,7 @@ if page == "Sales Overview":
             text_auto='.3s'
         )
         apply_premium_theme(fig_annual, title="Total Sales by Year")
-        st.plotly_chart(fig_annual, use_container_width=True)
+        st.plotly_chart(fig_annual, width='stretch')
         
     with col_chart2:
         # Aggregating sales by Month and Year
@@ -308,7 +308,7 @@ if page == "Sales Overview":
         )
         fig_monthly.update_traces(mode='lines+markers', line=dict(width=2.5))
         apply_premium_theme(fig_monthly, title="Monthly Sales Trend Line Chart")
-        st.plotly_chart(fig_monthly, use_container_width=True)
+        st.plotly_chart(fig_monthly, width='stretch')
 
 # --- PAGE 2: FORECAST EXPLORER ---
 elif page == "Forecast Explorer":
@@ -369,7 +369,7 @@ elif page == "Forecast Explorer":
         
         apply_premium_theme(fig_fc, title=f"3-Month Forecast Projection for {segment_type} using {best_model_name}")
         fig_fc.update_layout(legend=dict(x=0.01, y=0.99))
-        st.plotly_chart(fig_fc, use_container_width=True)
+        st.plotly_chart(fig_fc, width='stretch')
         
         # Visualizing model metrics and parameters
         st.markdown("### Model Diagnostics & Error Metrics")
@@ -471,7 +471,7 @@ elif page == "Anomaly Report":
         ))
         
         apply_premium_theme(fig_anom, title="Weekly Sales Trend with Anomaly Flags")
-        st.plotly_chart(fig_anom, use_container_width=True)
+        st.plotly_chart(fig_anom, width='stretch')
         
         # Visualizing a table of detected anomalies
         st.markdown("### Flagged Anomaly Details")
@@ -527,7 +527,7 @@ elif page == "Anomaly Report":
                     color_discrete_sequence=px.colors.qualitative.Pastel
                 )
                 apply_premium_theme(fig_cat_breakdown, is_pie=True)
-                st.plotly_chart(fig_cat_breakdown, use_container_width=True)
+                st.plotly_chart(fig_cat_breakdown, width='stretch')
             else:
                 st.info("No transaction-level details found for this specific week.")
 
@@ -555,7 +555,7 @@ elif page == "Product Demand Segments":
         )
         fig_cluster.update_layout(xaxis=dict(tickangle=45))
         apply_premium_theme(fig_cluster, title="Product Demand Segment Clustering Breakdown")
-        st.plotly_chart(fig_cluster, use_container_width=True)
+        st.plotly_chart(fig_cluster, width='stretch')
         
         # Loading and displaying the cluster assignment table
         st.markdown("### Cluster Assignment & Stocking Strategies")
