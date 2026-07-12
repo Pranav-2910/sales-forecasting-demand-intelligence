@@ -21,16 +21,22 @@ st.markdown("""
     
     html, body, [class*="css"], .stApp {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
-        background-color: #f8fafc;
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+    }
+    
+    /* Enforcing readability for all body text, paragraphs, lists, spans, and labels */
+    .stApp p, .stApp li, .stApp span, .stApp label {
+        color: #334155 !important;
     }
     
     .metric-card {
-        background: #ffffff;
+        background: #ffffff !important;
         border-radius: 16px;
         padding: 1.5rem;
         box-shadow: 0 10px 25px rgba(31, 58, 96, 0.03);
-        border: 1px solid rgba(226, 232, 240, 0.8);
-        border-left: 6px solid #2f6cf6;
+        border: 1px solid rgba(226, 232, 240, 0.8) !important;
+        border-left: 6px solid #2f6cf6 !important;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         margin-bottom: 1rem;
     }
@@ -40,14 +46,14 @@ st.markdown("""
     }
     .metric-title {
         font-size: 0.85rem;
-        color: #64748b;
+        color: #64748b !important;
         text-transform: uppercase;
         font-weight: 700;
         letter-spacing: 0.5px;
     }
     .metric-value {
         font-size: 2rem;
-        color: #0f172a;
+        color: #0f172a !important;
         font-weight: 800;
         margin-top: 0.25rem;
         letter-spacing: -0.5px;
@@ -62,8 +68,8 @@ st.markdown("""
     
     /* Horizontal checkboxes styling */
     div[data-testid="stCheckbox"] {
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0;
+        background-color: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
         padding: 10px 18px;
         border-radius: 12px;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
@@ -71,8 +77,14 @@ st.markdown("""
         margin-bottom: 0.5rem;
     }
     div[data-testid="stCheckbox"]:hover {
-        border-color: #cbd5e1;
-        background-color: #f8fafc;
+        border-color: #cbd5e1 !important;
+        background-color: #f8fafc !important;
+    }
+    
+    /* Force check label color */
+    div[data-testid="stCheckbox"] label span p {
+        color: #0f172a !important;
+        font-weight: 500;
     }
     
     /* Segmented controls or radio layout custom styling */
@@ -82,11 +94,11 @@ st.markdown("""
     
     /* Enhancing form elements */
     .stSelectbox, .stSlider {
-        background-color: #ffffff;
+        background-color: #ffffff !important;
         border-radius: 12px;
         padding: 10px;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
-        border: 1px solid #e2e8f0;
+        border: 1px solid #e2e8f0 !important;
         margin-bottom: 1rem;
     }
 </style>
